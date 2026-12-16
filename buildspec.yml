@@ -1,0 +1,24 @@
+version: 0.2
+
+env:
+  variables:
+    AWS_DEFAULT_REGION: "us-east-2"
+    ECR_REPOSITORY: "prestalab-backend"
+    IMAGE_TAG: "v4.0.0"
+
+phases:
+  pre_build:
+    commands:
+      - echo "Obteniendo Account ID y autenticando en Amazon ECR (us-east-2)..."
+      - ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+      - ECR_URI="${ACCOUNT_ID}.dkr.ecr.${AWS_DEFAULT_REGION}.amazonaws.com/${ECR_REPOSITORY}"
+      - aws ecr get-login-password --region "${AWS_DEFAULT_REGION}" | docker login --username AWS --password-stdin "${ACCOUNT_ID}.dkr.ecr.${AWS_DEFAULT_REGION}.amazonaws.com"
+  build:
+    commands:
+      - echo "Construyendo imagen Docker multi-etapa PrestaLab (React 19 + FastAPI)..."
+      - docker build -f Dockerfile -t "${ECR_URI}:${IMAGE_TAG}" .
+  post_build:
+    commands:
+      - echo "Publicando etiqueta inmutable en Amazon ECR..."
+      - docker push "${ECR_URI}:${IMAGE_TAG}"
+      - echo "Build y push completados exitosamente: ${ECR_URI}:${IMAGE_TAG}"
