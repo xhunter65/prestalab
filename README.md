@@ -24,4 +24,4 @@ de forma serverless, expuesta mediante API Gateway.
 ## Endpoint Público
 - **API Gateway:** HTTP API
 - **Método:** GET
-- **URL:** (agregar URL del endpoint aquí)
+- **URL:** (https://d3m9xgdl76phz5.cloudfront.net)
