@@ -1,0 +1,54 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "SecretsManagerPrestaLabProd",
+      "Effect": "Allow",
+      "Action": [
+        "secretsmanager:GetSecretValue"
+      ],
+      "Resource": "arn:aws:secretsmanager:us-east-2:950051899408:secret:prestalab/prod/app-secrets-*"
+    },
+    {
+      "Sid": "S3EvidenciasPrestaLab",
+      "Effect": "Allow",
+      "Action": [
+        "s3:PutObject",
+        "s3:GetObject",
+        "s3:ListBucket"
+      ],
+      "Resource": [
+        "arn:aws:s3:::prestalab-evidencias-950051899408",
+        "arn:aws:s3:::prestalab-evidencias-950051899408/*"
+      ]
+    },
+    {
+      "Sid": "DynamoDBEvidenciasPrestaLab",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:PutItem",
+        "dynamodb:GetItem",
+        "dynamodb:Scan",
+        "dynamodb:Query"
+      ],
+      "Resource": "arn:aws:dynamodb:us-east-2:950051899408:table/prestalab-evidencias"
+    },
+    {
+      "Sid": "RekognitionAnalisisEquiposSinBiometria",
+      "Effect": "Allow",
+      "Action": [
+        "rekognition:DetectLabels",
+        "rekognition:DetectText"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "CloudWatchMetricasPrestaLab",
+      "Effect": "Allow",
+      "Action": [
+        "cloudwatch:PutMetricData"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
